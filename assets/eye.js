@@ -1,4 +1,4 @@
-/* 1:1 port of Crime Seen BlinkingEyeKeyhole.kt */
+/* 1:1 port of Crime Seen BlinkingEyeKeyhole.kt — always active with organic random blink cadence */
 (function () {
   const canvas = document.getElementById('blinking-eye');
   if (!canvas || !canvas.getContext) return;
@@ -14,6 +14,18 @@
   const KEY_HEAD_Y = 50.2;
   const SLIT_THRESHOLD = 0.18;
 
+  const CLOSE_MS = 170;
+  const HOLD_MS = 95;
+  const OPEN_MS = 250;
+  const TOTAL_MS = CLOSE_MS + HOLD_MS + OPEN_MS;
+
+  const FIRST_BLINK_MIN_MS = 900;
+  const FIRST_BLINK_MAX_MS = 1600;
+  const INTERVAL_MIN_MS = 1600;
+  const INTERVAL_MAX_MS = 4400;
+  const DOUBLE_BLINK_CHANCE = 0.25;
+  const DOUBLE_BLINK_GAP_MS = 170;
+
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const cssW = 176;
   const cssH = 110;
@@ -26,6 +38,10 @@
   const oy = cssH * 0.5 - CY * unit;
   const vx = (x) => ox + x * unit;
   const vy = (y) => oy + y * unit;
+
+  function randRange(min, max) {
+    return min + Math.random() * (max - min);
+  }
 
   function draw(open, irisScale) {
     ctx.clearRect(0, 0, cssW, cssH);
@@ -91,52 +107,75 @@
 
   draw(1, 1);
 
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reducedMotion && reducedMotion.matches) return;
-
   const easeIn = (t) => t * t * t;
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   let timerId = null;
+  let blinking = false;
 
   function scheduleBlink(delayMs) {
-    timerId = window.setTimeout(runBlink, delayMs);
+    if (timerId !== null) window.clearTimeout(timerId);
+    timerId = window.setTimeout(() => {
+      timerId = null;
+      runBlink(false);
+    }, delayMs);
   }
 
-  function runBlink() {
+  function runBlink(isSecondOfDouble) {
     if (document.hidden) {
-      scheduleBlink(2000);
+      scheduleBlink(1200);
       return;
     }
+    if (blinking) return;
+    blinking = true;
     const start = performance.now();
+
     function step(now) {
       const dt = now - start;
-      if (dt < 200) {
-        draw(1 - easeIn(dt / 200), 1);
+      if (dt < CLOSE_MS) {
+        draw(1 - easeIn(dt / CLOSE_MS), 1);
         window.requestAnimationFrame(step);
-      } else if (dt < 320) {
+      } else if (dt < CLOSE_MS + HOLD_MS) {
         draw(0, 0.92);
         window.requestAnimationFrame(step);
-      } else if (dt < 620) {
-        const p = easeOut((dt - 320) / 300);
+      } else if (dt < TOTAL_MS) {
+        const p = easeOut((dt - CLOSE_MS - HOLD_MS) / OPEN_MS);
         draw(p, 0.92 + 0.08 * p);
         window.requestAnimationFrame(step);
       } else {
         draw(1, 1);
-        scheduleBlink(4800 + Math.random() * 3600);
+        blinking = false;
+        if (!isSecondOfDouble && Math.random() < DOUBLE_BLINK_CHANCE) {
+          timerId = window.setTimeout(() => {
+            timerId = null;
+            runBlink(true);
+          }, DOUBLE_BLINK_GAP_MS);
+        } else {
+          scheduleBlink(randRange(INTERVAL_MIN_MS, INTERVAL_MAX_MS));
+        }
       }
     }
+
     window.requestAnimationFrame(step);
   }
+
+  canvas.style.cursor = 'pointer';
+  canvas.addEventListener('click', function () {
+    if (timerId !== null) {
+      window.clearTimeout(timerId);
+      timerId = null;
+    }
+    runBlink(true);
+  });
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && timerId !== null) {
       window.clearTimeout(timerId);
       timerId = null;
       draw(1, 1);
-    } else if (!document.hidden && timerId === null) {
-      scheduleBlink(3200);
+    } else if (!document.hidden && !blinking && timerId === null) {
+      scheduleBlink(randRange(FIRST_BLINK_MIN_MS, FIRST_BLINK_MAX_MS));
     }
   });
 
-  scheduleBlink(3200);
+  scheduleBlink(randRange(FIRST_BLINK_MIN_MS, FIRST_BLINK_MAX_MS));
 })();
