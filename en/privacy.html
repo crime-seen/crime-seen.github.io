@@ -57,6 +57,7 @@
         <h1 class="policy-header__title">Privacy Policy</h1>
         <p class="policy-header__meta">
           <span>Package <span class="mono-code">com.crimeseen.game</span></span>
+          <span>Developer: Alaa Elgebaly</span>
           <span>Effective December 25, 2026</span>
           <span><a href="mailto:elgebaly3laa@gmail.com" class="policy-link">elgebaly3laa@gmail.com</a></span>
         </p>
@@ -68,7 +69,7 @@
           <strong>Crime Seen</strong> does not require account registration, login, an email address, a phone number, or a cloud profile.
         </p>
         <p>
-          Player names entered in the Match Lobby, recent party lists, played-case history, language, reading, audio, and haptic preferences, downloaded story packs, and local temporary unlock timers stay <strong>100% locally on your device</strong> and are never transmitted to our servers.
+          Player names entered in the Match Lobby, recent party lists, played-case history, language, reading, audio, and haptic preferences, downloaded story packs, and local temporary unlock timers stay <strong>locally on your device</strong> and are never transmitted to our servers. If Android Cloud Backup is enabled in your device settings, Android may include local preferences and saved names in your personal encrypted Google backup (never accessible to us); downloaded story packs are excluded from cloud backup.
         </p>
         <p>
           You can delete saved player names anytime inside the app via <strong>Settings &gt; Saved Player Names &gt; Clear</strong>, reset individual case history or remove downloaded case files from Case Dossier, or erase all local data through Android App Storage settings or uninstalling the app.
@@ -78,22 +79,25 @@
       <section class="policy-section">
         <h2>Optional WhatsApp Role Sharing</h2>
         <p>
-          When you tap "Send via WhatsApp" to hand off a secret role card, the app invokes Android's standard share sheet with spoiler-folded text only. Crime Seen never reads your contacts, chats, or WhatsApp account data.
+          When you tap "Send via WhatsApp" to hand off a secret role card, the app opens WhatsApp directly (or Android's standard share sheet if WhatsApp is not installed) with spoiler-folded text only so you select the recipient yourself. Crime Seen never reads your contacts, chats, or WhatsApp account data. WhatsApp is a trademark of WhatsApp LLC; Crime Seen is not affiliated with or endorsed by WhatsApp.
         </p>
       </section>
 
       <section class="policy-section">
-        <h2>Content Delivery</h2>
+        <h2>Content Delivery &amp; Retention</h2>
         <p>
           Network requests over HTTPS/TLS to our content backend (<strong>Supabase</strong>) solely retrieve public case catalog metadata, public cover artwork, and short-lived (60-second) signed download URLs for story packs.
         </p>
         <p>
-          Our download endpoint applies transient, fixed-window IP-based rate limiting strictly to prevent abuse and protect service availability — never for cross-app tracking, profiling, or marketing.
+          Strictly to prevent abuse and protect service availability, our download endpoint computes a one-way <span class="mono-code">SHA-256</span> hash of the client IP inside a temporary 10-minute rate-limit window without storing raw IP addresses, and automatically purges expired counters (alongside standard short-lived infrastructure logs handled by Supabase/Cloudflare). This is never used for tracking, profiling, or marketing.
         </p>
       </section>
 
       <section class="policy-section">
         <h2>In-App Purchases &amp; Optional Rewarded Ads</h2>
+        <p>
+          <strong>Current release (<span class="mono-code">v1.0.0</span>):</strong> In-app purchases and ads are disabled; no ad SDK is included and the Android Advertising ID is not accessed.
+        </p>
         <ul>
           <li><strong>Google Play Billing:</strong> When Story Packs or the Premium Pass are enabled, all purchases are processed exclusively by Google Play Billing. No payment card data ever touches our servers; purchase tokens are used strictly to verify pack entitlements and restore unlocks across reinstalls without requiring an account.</li>
           <li><strong>Google AdMob:</strong> When optional rewarded video ad rentals (watch 2 ads for 1-hour access to Hybrid cases) are enabled, ads are served by Google AdMob under <a href="https://policies.google.com/privacy" class="policy-link" rel="noopener noreferrer">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" class="policy-link" rel="noopener noreferrer">Google's partner sites notice</a>. AdMob may process the Android Advertising ID, IP address, and diagnostics to deliver ads. You can reset or delete your Advertising ID or opt out of personalized ads in Android Settings (Settings &gt; Google &gt; Ads). In free-only builds where ads are disabled, no ad requests are sent.</li>
@@ -118,9 +122,9 @@
       </section>
 
       <section class="policy-section">
-        <h2>Contact</h2>
+        <h2>Contact &amp; Data Controller</h2>
         <p>
-          For privacy questions or support requests, contact the <strong>Crime Seen</strong> team at <a href="mailto:elgebaly3laa@gmail.com" class="policy-link">elgebaly3laa@gmail.com</a>.
+          <strong>Crime Seen</strong> (<span class="mono-code">com.crimeseen.game</span>) is developed and published by <strong>Alaa Elgebaly</strong>. For privacy questions or support requests, contact <a href="mailto:elgebaly3laa@gmail.com" class="policy-link">elgebaly3laa@gmail.com</a>.
         </p>
       </section>
     </div>
