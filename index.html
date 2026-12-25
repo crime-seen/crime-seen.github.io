@@ -30,9 +30,10 @@
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="./assets/fonts/cairo-400.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/fonts/cairo-500.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/fonts/cairo-600.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/fonts/cairo-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./assets/styles.css">
 
   <script type="application/ld+json">
@@ -180,7 +181,7 @@
 
         <div class="stage-phone-frame" id="panel-phone" role="tabpanel" aria-labelledby="tab-dossier">
           <div class="stage-phone-viewport">
-            <img class="stage-screen is-active" data-screen="dossier" src="./assets/screens/ar-02.webp" alt="شاشة ملف القضية وتظهر فيها أزرار وضع التمثيل ووضع التحقيق" width="540" height="1140" loading="lazy">
+            <img class="stage-screen is-active" data-screen="dossier" src="./assets/screens/ar-02.webp" alt="شاشة ملف القضية وتظهر فيها أزرار وضع التمثيل ووضع التحقيق" width="540" height="1140">
             <img class="stage-screen" data-screen="story" src="./assets/screens/ar-03.webp" alt="شاشة قراءة القصة مع مشغل التعليق الصوتي" width="540" height="1140" loading="lazy" aria-hidden="true">
             <img class="stage-screen" data-screen="shield" src="./assets/screens/ar-04.webp" alt="شاشة ستار الخصوصية مع خيار الإرسال عبر واتساب" width="540" height="1140" loading="lazy" aria-hidden="true">
             <img class="stage-screen" data-screen="round" src="./assets/screens/ar-05.webp" alt="شاشة الجولة النشطة مع المؤقت والمشتبهين المتبقين وزر التصويت" width="540" height="1140" loading="lazy" aria-hidden="true">

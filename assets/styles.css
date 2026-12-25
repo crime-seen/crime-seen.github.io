@@ -1,5 +1,39 @@
 @layer base, tokens, layout, components, utilities;
 
+/* Cairo v3.130, the same files bundled in the Android app. `block` keeps text
+   hidden for the moment it loads instead of flashing a different font. */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('fonts/cairo-400.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('fonts/cairo-500.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('fonts/cairo-600.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('fonts/cairo-700.woff') format('woff');
+}
+
 @layer tokens {
   :root {
     color-scheme: dark;
