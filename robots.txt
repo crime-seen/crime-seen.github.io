@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crime-seen.github.io/sitemap.xml
